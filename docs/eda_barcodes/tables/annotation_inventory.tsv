@@ -1,0 +1,5 @@
+source	rows	images	classes
+rec	1200	1200	1
+single_test	2000	2000	1
+train	900	900	1
+val	300	300	1
