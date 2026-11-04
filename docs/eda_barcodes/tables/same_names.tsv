@@ -1,0 +1,3 @@
+image_a	image_b	same_bytes	same_pixels	same_annotation
+rec/4311596447510.jpg	single_test/4311596447510.jpg	True	True	False
+rec/4809010272027.jpg	single_test/4809010272027.jpg	True	True	False

@@ -1,0 +1,101 @@
+{
+  "seed": 42,
+  "files": 3200,
+  "readable_files": 3200,
+  "unique_file_hashes": 3198,
+  "unique_pixel_hashes": 3198,
+  "canonical_annotation_rows": 3200,
+  "classes": [
+    0
+  ],
+  "quality": {
+    "parse_errors": 0,
+    "read_errors": 0,
+    "missing_images": 0,
+    "unannotated_files": 0,
+    "invalid_order": 0,
+    "out_of_bounds": 0,
+    "duplicate_annotation_rows": 0,
+    "valid_geometry_rows": 3200
+  },
+  "split_checks": {
+    "train_val_names_overlap": 0,
+    "train_val_names_union_equals_rec": true,
+    "train_val_annotations_union_equals_rec": true,
+    "rec_single_test_same_names": 2
+  },
+  "cross_split_pixel_groups": 2,
+  "phash_threshold": 6,
+  "phash_pairs": 5,
+  "cross_split_nonexact_phash_pairs": 0,
+  "cross_split_name_base_groups": 22,
+  "cross_split_nonexact_name_base_pairs": 24,
+  "train_objects_below_one_percent": 31,
+  "train_objects_near_edge": 33,
+  "split_summary": [
+    {
+      "split": "train",
+      "images": 900,
+      "megapixels_median": 1.92,
+      "brightness_median": 125.68985748291016,
+      "contrast_median": 54.65810775756836,
+      "sharpness_median": 1798.6517944335938,
+      "objects": 900,
+      "area_fraction_median": 0.06477591062068144,
+      "small_area_fraction": 0.034444444444444444,
+      "near_edge_fraction": 0.03666666666666667
+    },
+    {
+      "split": "val",
+      "images": 300,
+      "megapixels_median": 1.92,
+      "brightness_median": 125.51354217529297,
+      "contrast_median": 55.882184982299805,
+      "sharpness_median": 1998.8019409179688,
+      "objects": 300,
+      "area_fraction_median": 0.060768299473997006,
+      "small_area_fraction": 0.03333333333333333,
+      "near_edge_fraction": 0.043333333333333335
+    },
+    {
+      "split": "single_test",
+      "images": 2000,
+      "megapixels_median": 0.581,
+      "brightness_median": 126.68229293823242,
+      "contrast_median": 55.23196792602539,
+      "sharpness_median": 2101.0360107421875,
+      "objects": 2000,
+      "area_fraction_median": 0.042412573101467996,
+      "small_area_fraction": 0.0165,
+      "near_edge_fraction": 0.0675
+    }
+  ],
+  "sources": [
+    {
+      "file": "rec.txt",
+      "lines": 1200,
+      "bytes": 47013,
+      "sha256": "e0a22eaf13382e1faf6bde847baa41e0e507c92986a95a6cd8bb52480699c73e"
+    },
+    {
+      "file": "train.txt",
+      "lines": 900,
+      "bytes": 35297,
+      "sha256": "001ec1c39bd54d5f20007754ab16c7f948cd772a0358261b8f61d52b5a1d7042"
+    },
+    {
+      "file": "val.txt",
+      "lines": 300,
+      "bytes": 11714,
+      "sha256": "5db0a0071ad5f3ae9bef080b588d993f5d593c488635df46350382fcc2e1c183"
+    },
+    {
+      "file": "single_test.txt",
+      "lines": 2000,
+      "bytes": 75364,
+      "sha256": "600e6ac0923e18fd75c3df348144d9eec692d7cc7bf8f316323d586d99e5faf3"
+    }
+  ],
+  "source_url": null,
+  "license": null
+}

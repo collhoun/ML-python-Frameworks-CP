@@ -1,0 +1,6 @@
+image_a	image_b	split_a	split_b	distance	cross_split	same_pixels
+rec/4311596447510.jpg	single_test/4311596447510.jpg	train	single_test	0	True	True
+rec/4809010272027.jpg	single_test/4809010272027.jpg	train	single_test	0	True	True
+rec/3095752194012.jpg	rec/3095757080013.jpg	train	train	4	False	False
+rec/3095751394017.jpg	rec/3095757080013.jpg	train	train	6	False	False
+rec/5906340131044-01.jpg	rec/5906340131044-02.jpg	train	train	6	False	False
