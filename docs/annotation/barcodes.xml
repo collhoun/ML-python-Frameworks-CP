@@ -1,0 +1,6 @@
+<View>
+  <Image name="image" value="$image" zoom="true" zoomControl="true" />
+  <RectangleLabels name="label" toName="image" canRotate="false">
+    <Label value="barcode" />
+  </RectangleLabels>
+</View>
