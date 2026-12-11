@@ -6,6 +6,7 @@
 *.d
 AGENT*
 data
+/materials/
 
 # Compiled Object files
 *.slo
