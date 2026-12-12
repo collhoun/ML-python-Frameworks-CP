@@ -1,0 +1,722 @@
+{
+  "A001": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A002": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A003": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A004": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A005": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A006": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A007": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A008": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A009": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A010": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A011": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A012": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A013": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A014": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A015": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A016": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A017": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A018": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A019": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A020": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A021": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A022": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A023": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A024": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A025": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A026": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A027": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A028": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A029": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A030": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A031": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A032": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A033": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A034": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A035": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A036": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A037": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A038": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A039": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A040": {
+    "sentiment": "unclear",
+    "naturalness": false
+  },
+  "A041": {
+    "sentiment": "unclear",
+    "naturalness": false
+  },
+  "A042": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A043": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A044": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A045": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A046": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A047": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A048": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A049": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A050": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A051": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A052": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A053": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A054": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A055": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A056": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A057": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A058": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A059": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A060": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A061": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A062": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A063": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A064": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A065": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A066": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A067": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A068": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A069": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A070": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A071": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A072": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A073": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A074": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A075": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A076": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A077": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A078": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A079": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A080": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A081": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A082": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A083": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A084": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A085": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A086": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A087": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A088": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A089": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A090": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A091": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A092": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A093": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A094": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A095": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A096": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A097": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A098": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A099": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A100": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A101": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A102": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A103": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A104": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A105": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A106": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A107": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A108": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A109": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A110": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A111": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A112": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A113": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A114": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A115": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A116": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A117": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A118": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A119": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A120": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A121": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A122": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A123": {
+    "sentiment": "unclear",
+    "naturalness": false
+  },
+  "A124": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A125": {
+    "sentiment": "unclear",
+    "naturalness": false
+  },
+  "A126": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A127": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A128": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A129": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A130": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A131": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A132": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A133": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A134": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A135": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A136": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A137": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A138": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A139": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A140": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A141": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A142": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A143": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A144": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A145": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A146": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A147": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A148": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A149": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A150": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A151": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A152": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A153": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A154": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A155": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A156": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A157": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A158": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A159": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A160": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A161": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A162": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A163": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A164": {
+    "sentiment": "unclear",
+    "naturalness": false
+  },
+  "A165": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A166": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A167": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A168": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A169": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A170": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A171": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A172": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A173": {
+    "sentiment": "neutral",
+    "naturalness": true
+  },
+  "A174": {
+    "sentiment": "positive",
+    "naturalness": false
+  },
+  "A175": {
+    "sentiment": "unclear",
+    "naturalness": false
+  },
+  "A176": {
+    "sentiment": "negative",
+    "naturalness": true
+  },
+  "A177": {
+    "sentiment": "positive",
+    "naturalness": true
+  },
+  "A178": {
+    "sentiment": "negative",
+    "naturalness": false
+  },
+  "A179": {
+    "sentiment": "neutral",
+    "naturalness": false
+  },
+  "A180": {
+    "sentiment": "positive",
+    "naturalness": false
+  }
+}

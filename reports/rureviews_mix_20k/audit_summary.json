@@ -1,0 +1,55 @@
+{
+  "assessment": "Single blind assessment by Codex. No inter-annotator agreement estimated.",
+  "rubric": "Dominant sentiment; neutral for objective or balanced text. Unclear for unreadable intent. Natural if plausible as a Russian buyer review; isolated conventional typos allowed.",
+  "archive_sha256": "3edc48c11a056aa0581c90b05309a556007420943411c4bae56e3550929174ed",
+  "by_method": {
+    "back_translation": {
+      "audited": 60,
+      "matches": 31,
+      "natural": 11,
+      "unclear": 6,
+      "matches_by_target_class": {
+        "negative": 16,
+        "neutral": 1,
+        "positive": 14
+      },
+      "audited_by_target_class": {
+        "negative": 20,
+        "neutral": 20,
+        "positive": 20
+      }
+    },
+    "llm": {
+      "audited": 60,
+      "matches": 58,
+      "natural": 30,
+      "unclear": 0,
+      "matches_by_target_class": {
+        "negative": 20,
+        "neutral": 18,
+        "positive": 20
+      },
+      "audited_by_target_class": {
+        "negative": 20,
+        "neutral": 20,
+        "positive": 20
+      }
+    },
+    "synonym": {
+      "audited": 60,
+      "matches": 37,
+      "natural": 38,
+      "unclear": 0,
+      "matches_by_target_class": {
+        "negative": 19,
+        "neutral": 2,
+        "positive": 16
+      },
+      "audited_by_target_class": {
+        "negative": 20,
+        "neutral": 20,
+        "positive": 20
+      }
+    }
+  }
+}
