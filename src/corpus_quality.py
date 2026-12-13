@@ -1,6 +1,9 @@
 """Measure visual distance and plot reproducible projections of enrichment sources."""
 
 import argparse
+from contextlib import nullcontext
+import hashlib
+from importlib.metadata import version
 from io import BytesIO
 import json
 from pathlib import Path
@@ -14,22 +17,19 @@ from PIL import Image, ImageOps
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import HashingVectorizer
 
-from review_experiments import prepare
-
-
 OUT = Path('reports/experiments')
 FIG = OUT / 'figures'
-LABELS = ('RuReviews / KAIST', 'Ручное пополнение', 'Синтетика')
 COLORS = ('#3667a4', '#ad672b', '#36815f')
 
 
-def umap_figure(groups, name):
+def umap_figure(groups, name, reference_label):
     from umap import UMAP
 
     fit = UMAP(n_neighbors=15, min_dist=.15, random_state=42, n_jobs=1).fit_transform(np.concatenate(groups))
     fig, ax = plt.subplots(figsize=(7.5, 4.8), layout='constrained')
     start = 0
-    for data, title, color in zip(groups, LABELS, COLORS):
+    labels = (reference_label, 'Ручное пополнение', 'Синтетика')
+    for data, title, color in zip(groups, labels, COLORS):
         points = fit[start:start+len(data)]; start += len(data)
         ax.scatter(*points.T, color=color, s=19, alpha=.72, label=title)
     ax.set_xlabel('UMAP 1'); ax.set_ylabel('UMAP 2')
@@ -48,6 +48,8 @@ def fid(a, b):
 
 
 def text_quality():
+    from review_experiments import prepare
+
     real, human, synth, _ = prepare()
     train_names = set(json.loads(Path('data/text_splits.json').read_text())['real_pool'])
     real = [row for row in real if row[0] in train_names]
@@ -55,13 +57,13 @@ def text_quality():
     groups = [[records[i][1] for i in rng.choice(len(records), 120, replace=False)] for records in (real, human, synth)]
     x = HashingVectorizer(n_features=2**16, analyzer='char', ngram_range=(3, 4)).transform(sum(groups, []))
     features = TruncatedSVD(40, random_state=42).fit_transform(x)
-    umap_figure(np.split(features, 3), 'text_umap')
+    umap_figure(np.split(features, 3), 'text_umap', 'RuReviews')
 
 
 def image_quality(count=256):
     import torch
     from pytorch_fid.inception import InceptionV3
-    from barcode_experiments import ARCHIVE, assemble
+    from barcode_experiments import ARCHIVE, DATA, assemble
 
     torch.set_num_threads(4)
     device = torch.device('cpu')
@@ -80,7 +82,10 @@ def image_quality(count=256):
         for start in range(0, len(records), 16):
             batch = []
             for row in records[start:start+16]:
-                source = row.get('file') or BytesIO(archive.read('barcode_bb/' + row['id']))
+                source = row.get('file')
+                if source is None:
+                    source = (BytesIO(archive.read('barcode_bb/' + row['id'])) if archive is not None
+                              else DATA / 'barcode_bb' / row['id'])
                 with Image.open(source) as raw_image:
                     oriented = ImageOps.exif_transpose(raw_image) if row['part'] == 'manual' else raw_image
                     image = oriented.convert('RGB').resize((299, 299), Image.Resampling.BILINEAR)
@@ -90,18 +95,26 @@ def image_quality(count=256):
                 features.append(model(arr)[0].flatten(1).cpu().numpy().astype(np.float64))
         return np.concatenate(features)
 
-    with ZipFile(ARCHIVE) as archive:
+    hand_sample = [hand[i] for i in rng.choice(len(hand), min(120, len(hand)), replace=False)]
+    with (ZipFile(ARCHIVE) if ARCHIVE.exists() else nullcontext(None)) as archive:
         a = vectors(refer, archive); print('FID real reference complete', flush=True)
         b = vectors(other, archive); print('FID real control complete', flush=True)
         c = vectors(syn, archive); print('FID synthetic complete', flush=True)
-        k = min(120, len(hand))
-        h = vectors([hand[i] for i in rng.choice(len(hand), k, replace=False)], archive)
-    result = {'samples_per_group': count, 'feature_dimensions': 2048, 'reference_vs_synthetic': fid(a, c),
-              'reference_vs_real_control': fid(a, b), 'reference_ids': [r['id'] for r in refer],
-              'real_control_ids': [r['id'] for r in other], 'synthetic_ids': [r['id'] for r in syn]}
-    (OUT / 'fid.json').write_text(json.dumps(result, indent=2))
+        h = vectors(hand_sample, archive)
+    weights = Path(torch.hub.get_dir()) / 'checkpoints/pt_inception-2015-12-05-6726825d.pth'
+    with weights.open('rb') as stream:
+        weights_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
+    result = {'seed': 42, 'samples_per_group': count, 'feature_dimensions': 2048,
+              'feature_model': 'pytorch-fid InceptionV3 pool3', 'weights_sha256': weights_hash,
+              'versions': {p: version(p) for p in ('pytorch-fid', 'torch', 'torchvision', 'numpy', 'pillow', 'umap-learn')},
+              'preprocessing': 'RGB 299x299 bilinear; same preprocessing for every group',
+              'reference_vs_synthetic': fid(a, c), 'reference_vs_real_control': fid(a, b),
+              'reference_ids': [r['id'] for r in refer], 'real_control_ids': [r['id'] for r in other],
+              'synthetic_ids': [r['id'] for r in syn], 'umap_samples_per_group': len(h),
+              'umap_manual_ids': [r['id'] for r in hand_sample]}
+    (OUT / 'fid.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     print({k: v for k, v in result.items() if not k.endswith('_ids')}, flush=True)
-    umap_figure([a[:len(h)], h, c[:len(h)]], 'image_umap')
+    umap_figure([a[:len(h)], h, c[:len(h)]], 'image_umap', 'Исходные фото')
 
 
 if __name__ == '__main__':
