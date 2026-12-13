@@ -6,7 +6,9 @@
 
 ## Материалы экспериментов
 
-Скрипты сохраняют метрики, результаты пяти фолдов и графики в `reports/experiments/`. Отчёт, протокол и архивы данных входят в комплект материалов команды.
+Фактические результаты хранятся в [reports/rureviews_mix_20k](reports/rureviews_mix_20k),
+[reports/barcodes](reports/barcodes) и [reports/experiments](reports/experiments).
+Отчёт, протокол и архивы данных входят в комплект материалов команды.
 
 ## Структура проекта
 
@@ -41,9 +43,9 @@ TORCH_HOME="$PWD/data/.torch" python src/corpus_quality.py image
 python src/experiment_summary.py
 ```
 
-Расчёт FID при первом запуске загружает стандартные веса Inception для извлечения признаков. Обучаемые модели получают параметры с нуля. Веса итоговых моделей и списки разбиений сохраняются в `data/models/` и `data/*_splits.json`. Корневые каталоги `data/` и `materials/` исключены из Git.
+Расчёт FID при первом запуске загружает стандартные веса Inception для извлечения признаков. Скрипты в этом блоке обучают классические модели с нуля. YOLO11n дообучается с предобученных весов отдельно. Веса классических моделей и списки разбиений сохраняются в `data/models/` и `data/*_splits.json`. Корневые каталоги `data/` и `materials/` исключены из Git.
 
-Синтетику можно воспроизвести в новых каталогах и сопоставить с манифестами в архивах.
+Команды ниже сохраняют результат раннего шаблонного генератора отзывов и процедурного генератора изображений в новые каталоги. Для фактического эксперимента на 20 000 синтетических отзывов используйте [отдельный протокол](docs/rureviews_synthetic.md).
 
 ```sh
 python src/review_synthesis.py --reference data/women-clothing-accessories.3-class.balanced.csv \
@@ -195,6 +197,11 @@ OpenCV + HistGradientBoostingRegressor + Ridge. На 2 000 реальных фо
 Для локального запуска установите `requirements-barcodes.txt`.
 Подготовленный набор создаётся командой `python src/barcode_yolo.py prepare`;
 для неё нужны исходные фото, два JSON и сгенерированный `full_3200`.
+
+Проверка синтетики изображений выполнена командой `python src/corpus_quality.py image`.
+Сохранены [FID и составы групп](reports/experiments/fid.json) и
+[UMAP признаков](reports/experiments/figures/image_umap.png). На выборках по 256 кадров
+FID между двумя реальными группами равен 89,49, между реальной и синтетической — 198,09.
 
 ### Запуск ЛЛМ в Google Colab
 
