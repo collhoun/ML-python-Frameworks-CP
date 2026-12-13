@@ -1,0 +1,17 @@
+{
+  "comparison": "full_synthetic minus full_base",
+  "resamples": 1000,
+  "sampling_unit": "linked image group",
+  "n_test_groups": 1971,
+  "mean_iou_delta": -0.013557272508213458,
+  "mean_iou_ci95": [
+    -0.021635683887305475,
+    -0.006253629219042648
+  ],
+  "ap50_delta": -0.04173206120977996,
+  "ap50_ci95": [
+    -0.05957251732147872,
+    -0.024703213028927785
+  ],
+  "limitation": "Fixed trained models; intervals describe test-group sampling, not training randomness."
+}

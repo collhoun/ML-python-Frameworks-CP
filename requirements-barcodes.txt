@@ -1,0 +1,7 @@
+ultralytics==8.4.235
+scikit-learn>=1.4,<2
+pillow>=10.1
+pillow-heif>=0.18
+numpy>=1.26,<3
+psutil>=5.9
+threadpoolctl>=3.1

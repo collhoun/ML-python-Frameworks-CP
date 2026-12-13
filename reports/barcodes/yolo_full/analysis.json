@@ -1,0 +1,98 @@
+{
+  "completed_variants": 6,
+  "n_test": 2000,
+  "n_validation": 238,
+  "source_folder": "https://drive.google.com/drive/folders/1rZAUjTRKa51H_tnyLOXdEAdhja4iTKjN",
+  "rows": [
+    {
+      "variant": "base",
+      "n_train": 150,
+      "ap50": 0.9861941691822079,
+      "map50_95": 0.715026605363577,
+      "precision": 0.9744848538683876,
+      "recall": 0.9739064247063507,
+      "training_minutes": 4.054416666666667,
+      "wall_minutes_with_test": 4.873714920933333,
+      "weights_verified": true
+    },
+    {
+      "variant": "manual",
+      "n_train": 316,
+      "ap50": 0.9888027975128442,
+      "map50_95": 0.682726551288133,
+      "precision": 0.9896295227945603,
+      "recall": 0.984,
+      "training_minutes": 6.613433333333333,
+      "wall_minutes_with_test": 7.095246207099998,
+      "weights_verified": true
+    },
+    {
+      "variant": "synthetic",
+      "n_train": 316,
+      "ap50": 0.9896283400996819,
+      "map50_95": 0.7267958959288527,
+      "precision": 0.9885133401586226,
+      "recall": 0.988,
+      "training_minutes": 6.22755,
+      "wall_minutes_with_test": 6.706984813183332,
+      "weights_verified": true
+    },
+    {
+      "variant": "joint",
+      "n_train": 482,
+      "ap50": 0.9991209352979007,
+      "map50_95": 0.668004447685585,
+      "precision": 0.9915388615835493,
+      "recall": 0.9960929874092508,
+      "training_minutes": 8.685783333333335,
+      "wall_minutes_with_test": 9.170328603549997,
+      "weights_verified": true
+    },
+    {
+      "variant": "full_base",
+      "n_train": 952,
+      "ap50": 0.9980034535264524,
+      "map50_95": 0.7715177742825886,
+      "precision": 0.9900812889792235,
+      "recall": 0.9981955775031339,
+      "training_minutes": 15.316133333333333,
+      "wall_minutes_with_test": 15.806841902850003,
+      "weights_verified": true
+    },
+    {
+      "variant": "full_synthetic",
+      "n_train": 4152,
+      "ap50": 0.9896946406481192,
+      "map50_95": 0.7722042711323145,
+      "precision": 0.9948889953552411,
+      "recall": 0.995,
+      "training_minutes": 59.05716666666667,
+      "wall_minutes_with_test": 59.573502399416675,
+      "weights_verified": true
+    }
+  ],
+  "differences": {
+    "manual_minus_base": {
+      "ap50": 0.0026086283306362423,
+      "map50_95": -0.03230005407544401,
+      "training_time_ratio": 1.631167656670709
+    },
+    "synthetic_minus_base": {
+      "ap50": 0.003434170917474,
+      "map50_95": 0.011769290565275758,
+      "training_time_ratio": 1.535991614083407
+    },
+    "joint_minus_base": {
+      "ap50": 0.012926766115692767,
+      "map50_95": -0.047022157677992005,
+      "training_time_ratio": 2.142301605245309
+    },
+    "full_synthetic_minus_full_base": {
+      "ap50": -0.008308812878333183,
+      "map50_95": 0.0006864968497258817,
+      "training_time_ratio": 3.855879638899287
+    }
+  },
+  "protocol": "one fixed grouped validation split, one seed, 50 epochs, best epoch selected on validation",
+  "uncertainty": "No confidence intervals or multiple-seed significance test for this YOLO run."
+}
