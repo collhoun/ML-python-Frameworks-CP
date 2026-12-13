@@ -1,0 +1,54 @@
+Generated 0 {'methods': {'back_translation': 7205, 'llm': 1580, 'synonym': 7202, 'trigram': 74013}, 'rejects': {'length_repetition_or_no_branch': 47953, 'duplicate': 763}}
+0 small_base 0.61981
+0 small_manual 0.55011
+0 small_synthetic 0.53099
+0 small_joint 0.48971
+0 full_base 0.73356
+0 full_manual 0.73406
+0 full_synthetic 0.74073
+0 full_joint 0.74052
+Generated 1 {'methods': {'back_translation': 7220, 'llm': 1607, 'synonym': 7176, 'trigram': 73997}, 'rejects': {'length_repetition_or_no_branch': 47889, 'duplicate': 736}}
+1 small_base 0.61176
+1 small_manual 0.53439
+1 small_synthetic 0.56668
+1 small_joint 0.52359
+1 full_base 0.7392
+1 full_manual 0.7394
+1 full_synthetic 0.74019
+1 full_joint 0.74016
+Generated 2 {'methods': {'back_translation': 7185, 'llm': 1607, 'synonym': 7215, 'trigram': 73993}, 'rejects': {'length_repetition_or_no_branch': 47881, 'duplicate': 794}}
+2 small_base 0.58152
+2 small_manual 0.52354
+2 small_synthetic 0.53606
+2 small_joint 0.51077
+2 full_base 0.73548
+2 full_manual 0.73699
+2 full_synthetic 0.74099
+2 full_joint 0.74158
+Generated 3 {'methods': {'back_translation': 7191, 'llm': 1600, 'synonym': 7211, 'trigram': 73998}, 'rejects': {'length_repetition_or_no_branch': 48243, 'duplicate': 741}}
+3 small_base 0.54398
+3 small_manual 0.49047
+3 small_synthetic 0.50723
+3 small_joint 0.4927
+3 full_base 0.7415
+3 full_manual 0.74184
+3 full_synthetic 0.74723
+3 full_joint 0.7479
+Generated 4 {'methods': {'back_translation': 7199, 'llm': 1606, 'synonym': 7196, 'trigram': 73999}, 'rejects': {'length_repetition_or_no_branch': 48132, 'duplicate': 762}}
+4 small_base 0.59354
+4 small_manual 0.52693
+4 small_synthetic 0.53491
+4 small_joint 0.50068
+4 full_base 0.73909
+4 full_manual 0.73942
+4 full_synthetic 0.74493
+4 full_joint 0.74509
+Generated -1 {'methods': {'back_translation': 9000, 'llm': 2000, 'synonym': 9000, 'trigram': 70000}, 'rejects': {'length_repetition_or_no_branch': 46095, 'duplicate': 631}}
+-1 small_base 0.59955
+-1 small_manual 0.52026
+-1 small_synthetic 0.54491
+-1 small_joint 0.50929
+-1 full_base 0.74065
+-1 full_manual 0.74141
+-1 full_synthetic 0.74326
+-1 full_joint 0.74347

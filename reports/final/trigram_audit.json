@@ -1,0 +1,8 @@
+{
+  "method": "trigram",
+  "seed": 43,
+  "sample": "random.Random(seed).sample(filtered_rows,30)",
+  "reviewer": "Одна проверка языковой моделью по текстам без целевых классов. Учитывается преобладающая оценка. Естественность допускает опечатки, но исключает явные разрывы смысла.",
+  "ratings": ["negative","negative","negative","positive","negative","negative","positive","positive","negative","positive","positive","positive","neutral","positive","neutral","negative","negative","neutral","positive","negative","negative","negative","unclear","positive","negative","positive","neutral","negative","negative","positive"],
+  "natural_positions_1based": [2,4,5,6,10,11,13,17,19,21,26,29,30]
+}

@@ -1,0 +1,8 @@
+# Python 3.14, эксперимент на сохранённой партии из 20 000 отзывов
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+threadpoolctl==3.8.0
+joblib==1.6.0
+matplotlib==3.11.2
