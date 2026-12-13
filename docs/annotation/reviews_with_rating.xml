@@ -1,0 +1,21 @@
+<View>
+  <Header value="Отзыв № $review_id" />
+  <Header value="Оценка покупателя — $rating_text" />
+  <Header value="Прочитайте весь отзыв. При расхождении со звёздами допустим сдвиг на один класс." />
+  <Text name="review" value="$review_text" valueType="text" style="white-space: pre-wrap;" />
+  <Header value="Можно ли определить смысл текста?" />
+  <Choices name="status" toName="review" choice="single-radio" required="true" showInline="true">
+    <Choice value="Можно оценить" />
+    <Choice value="Недостаточно смысла" />
+  </Choices>
+  <View visibleWhen="choice-selected" whenTagName="status" whenChoiceValue="Можно оценить">
+    <Header value="Тональность отзыва" />
+    <Choices name="sentiment" toName="review" choice="single-radio" required="true" showInline="true">
+      <Choice value="Отрицательный" />
+      <Choice value="Нейтральный" />
+      <Choice value="Положительный" />
+    </Choices>
+  </View>
+  <Header value="Краткое пояснение — обязательно при недостатке смысла и в спорных случаях" />
+  <TextArea name="comment" toName="review" rows="3" placeholder="Почему выбран этот вариант? Для обычного однозначного отзыва поле можно оставить пустым." />
+</View>

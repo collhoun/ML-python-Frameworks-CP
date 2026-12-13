@@ -143,7 +143,7 @@ def fit(features, noisy, data, train, validation):
     return estimator, numbers, curve, clean, damaged
 
 
-def perplexities(base, test, manual, synthetic):
+def perplexities(base, test, manual, synthetic, methods=METHODS):
     table = defaultdict(Counter)
     vocabulary = set()
     for text in base["review"]:
@@ -156,7 +156,7 @@ def perplexities(base, test, manual, synthetic):
     totals = {previous: sum(counts.values()) for previous, counts in table.items()}
     vocabulary_size = len(vocabulary) + 1
     sets = {"real_test": test["review"], "manual": manual["review"],
-            **{method: synthetic.loc[synthetic["method"].eq(method), "review"] for method in METHODS}}
+            **{method: synthetic.loc[synthetic["method"].eq(method), "review"] for method in methods}}
     perplexity = {}
     for name, reviews in sets.items():
         loss = length = 0

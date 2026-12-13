@@ -1,0 +1,27 @@
+Prepared 6557 frames
+1 base: AP50 0.0757, noisy 0.0014, 5.57s
+1 manual: AP50 0.2453, noisy 0.0004, 2.16s
+1 synthetic: AP50 0.2154, noisy 0.0002, 1.10s
+1 joint: AP50 0.2931, noisy 0.0050, 3.04s
+2 base: AP50 0.1183, noisy 0.0000, 0.53s
+2 manual: AP50 0.2733, noisy 0.0011, 1.11s
+2 synthetic: AP50 0.2061, noisy 0.0001, 1.15s
+2 joint: AP50 0.3189, noisy 0.0000, 1.79s
+3 base: AP50 0.0758, noisy 0.0000, 0.56s
+3 manual: AP50 0.1656, noisy 0.0002, 1.15s
+3 synthetic: AP50 0.2157, noisy 0.0001, 1.14s
+3 joint: AP50 0.2940, noisy 0.0001, 1.76s
+4 base: AP50 0.0689, noisy 0.0051, 0.55s
+4 manual: AP50 0.1757, noisy 0.0012, 1.16s
+4 synthetic: AP50 0.1445, noisy 0.0017, 1.22s
+4 joint: AP50 0.2962, noisy 0.0118, 1.80s
+5 base: AP50 0.1153, noisy 0.0101, 0.58s
+5 manual: AP50 0.1922, noisy 0.0003, 1.11s
+5 synthetic: AP50 0.2210, noisy 0.0005, 1.07s
+5 joint: AP50 0.2886, noisy 0.0003, 1.68s
+test base: AP50 0.0334, noisy 0.0034, 0.56s
+test manual: AP50 0.1163, noisy 0.0003, 1.08s
+test synthetic: AP50 0.0737, noisy 0.0004, 1.06s
+test joint: AP50 0.1624, noisy 0.0101, 1.67s
+test full_base: AP50 0.3368, noisy 0.0003, 5.20s
+test full_synthetic: AP50 0.4978, noisy 0.0027, 15.54s

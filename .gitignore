@@ -364,3 +364,9 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,macos,linux,visualstudiocode,python,venv,git,jupyternotebooks,data,database,c++
+
+# Проверенные конфигурации и журналы численных экспериментов
+!docs/annotation/reviews_with_rating.xml
+!reports/final/logs/detector.log
+!reports/final/logs/reviews.log
+!reports/final/logs/control.log

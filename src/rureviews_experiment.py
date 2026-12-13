@@ -263,10 +263,11 @@ def peak_memory_mib():
         except ImportError:
             return None
         return psutil.Process().memory_info().peak_wset / (1024 ** 2)
-    if platform.system() == "Linux":
+    if platform.system() in ("Linux", "Darwin"):
         import resource
 
-        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+        unit = 1024 ** 2 if platform.system() == "Darwin" else 1024
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / unit
     return None
 
 
