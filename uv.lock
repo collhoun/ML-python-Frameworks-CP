@@ -508,7 +508,7 @@ wheels = [
 ]
 
 [[package]]
-name = "data-analisys-cp"
+name = "data-enrichment-coursework"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

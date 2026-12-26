@@ -1,0 +1,198 @@
+{
+  "checked_on": "2026-11-15",
+  "source": "https://zenodo.org/records/13586402",
+  "archive": "barcode_bb.zip",
+  "archive_bytes": 1214759692,
+  "published_archive_md5": "673818b701aa817df95265f01cc7c7e0",
+  "full_archive_downloaded": false,
+  "downloaded_bytes": 5001405,
+  "method": "Read ZIP central directory and 16 selected members with HTTP byte ranges; validated decompressed sizes and ZIP CRC32. Compared 4 annotation SHA256 and 12 image SHA256 with saved EDA tables.",
+  "sample_selection": "Four illustrative train examples; four val and four single_test examples sampled separately using random.Random(42) from sorted image names. Not a statistical audit of all boxes.",
+  "coordinates": "filename xmin ymin xmax ymax class_id; pixel coordinates, axis-aligned rectangles",
+  "annotation_checks": [
+    {
+      "file": "rec.txt",
+      "sha256": "e0a22eaf13382e1faf6bde847baa41e0e507c92986a95a6cd8bb52480699c73e",
+      "matches_saved_eda": true
+    },
+    {
+      "file": "train.txt",
+      "sha256": "001ec1c39bd54d5f20007754ab16c7f948cd772a0358261b8f61d52b5a1d7042",
+      "matches_saved_eda": true
+    },
+    {
+      "file": "val.txt",
+      "sha256": "5db0a0071ad5f3ae9bef080b588d993f5d593c488635df46350382fcc2e1c183",
+      "matches_saved_eda": true
+    },
+    {
+      "file": "single_test.txt",
+      "sha256": "600e6ac0923e18fd75c3df348144d9eec692d7cc7bf8f316323d586d99e5faf3",
+      "matches_saved_eda": true
+    }
+  ],
+  "examples": [
+    {
+      "image_id": "rec/0077711791923.jpg",
+      "split": "train",
+      "box": [
+        447,
+        919,
+        975,
+        1166
+      ],
+      "width": 2048,
+      "height": 1536,
+      "sha256": "4b126a066ac9c1bdf63aa0b05878f7a983bed43c542fbb92bea898c972f94a09"
+    },
+    {
+      "image_id": "rec/3480347120413.jpg",
+      "split": "train",
+      "box": [
+        500,
+        430,
+        763,
+        509
+      ],
+      "width": 1000,
+      "height": 563,
+      "sha256": "f2f0747a201d1e4f9618de78fb6ca0b4eb7b82d2e11b6cfd1e388bdb25de3c4c"
+    },
+    {
+      "image_id": "rec/8801045890661.jpg",
+      "split": "train",
+      "box": [
+        652,
+        193,
+        915,
+        775
+      ],
+      "width": 1440,
+      "height": 1080,
+      "sha256": "7434f59f8b7d74c8eac1eb33410f6d8fb2d9cbb04c6011fb19ab8547a8de4c76"
+    },
+    {
+      "image_id": "rec/3263858330621.jpg",
+      "split": "train",
+      "box": [
+        1173,
+        601,
+        1361,
+        820
+      ],
+      "width": 1602,
+      "height": 1200,
+      "sha256": "c80cd30d82113b7b45ce6bc3331a5cd2da236b5982de421b8b2eb207fc126ec7"
+    },
+    {
+      "image_id": "rec/2244057017125.jpg",
+      "split": "val",
+      "box": [
+        491,
+        790,
+        638,
+        1001
+      ],
+      "width": 675,
+      "height": 1200,
+      "sha256": "94c37ebd23f0fe66dcdd0763b0a0ac225bf19096d1adb521f6989f178a25880a"
+    },
+    {
+      "image_id": "rec/0036000123234.jpg",
+      "split": "val",
+      "box": [
+        755,
+        1647,
+        1535,
+        2227
+      ],
+      "width": 1944,
+      "height": 2592,
+      "sha256": "5119b7ded4d275f86d3d5d12e97742f4aff4984d78764ab770130c0d0f69534c"
+    },
+    {
+      "image_id": "rec/4018852004370-01.jpg",
+      "split": "val",
+      "box": [
+        532,
+        407,
+        1128,
+        805
+      ],
+      "width": 1600,
+      "height": 1200,
+      "sha256": "33c8dd0d162f4fc7df53353e6028304fa372b51445facf6827c41e6d4326c8be"
+    },
+    {
+      "image_id": "rec/4015000010399-01.jpg",
+      "split": "val",
+      "box": [
+        679,
+        356,
+        958,
+        915
+      ],
+      "width": 1600,
+      "height": 1200,
+      "sha256": "a4bdbd56879fabfe0567530ce4cfc0cf444e1efcd29b244805b7d8e2c54ae9b2"
+    },
+    {
+      "image_id": "single_test/7613312125557.jpg",
+      "split": "single_test",
+      "box": [
+        332,
+        650,
+        470,
+        737
+      ],
+      "width": 580,
+      "height": 1000,
+      "sha256": "3c0e315ebc137cd29ec5a312b4f8456470e97f7b796c9ce6ccc660ac6bd84e06"
+    },
+    {
+      "image_id": "single_test/3080920981983.jpg",
+      "split": "single_test",
+      "box": [
+        1179,
+        2377,
+        1618,
+        3235
+      ],
+      "width": 2448,
+      "height": 3264,
+      "sha256": "a8ccf4c24f3430887f2c4f3f22115d44e4b136e741d03852e55a15289b4ace46"
+    },
+    {
+      "image_id": "single_test/0220015000752.jpg",
+      "split": "single_test",
+      "box": [
+        1,
+        310,
+        131,
+        378
+      ],
+      "width": 252,
+      "height": 400,
+      "sha256": "4f54ae0e5442c72b93343763d15082bb773da71793f03e2f2e31c5e2394ddd32"
+    },
+    {
+      "image_id": "single_test/7629999022973.jpg",
+      "split": "single_test",
+      "box": [
+        260,
+        308,
+        375,
+        572
+      ],
+      "width": 506,
+      "height": 1000,
+      "sha256": "f95d005c3895c5d334d3fdcf61528d32071d860f5d28b87a4d9a4802c0471067"
+    }
+  ],
+  "observations": [
+    "rec/3480347120413.jpg: digits below the bars are outside the box.",
+    "rec/4015000010399-01.jpg: a complete digit row alongside the bars is inside the box.",
+    "Other examples contain partial digits or background; digit inclusion is inconsistent."
+  ],
+  "working_rule_for_new_images": "Tight axis-aligned rectangle enclosing all visible bars. Do not deliberately add the digit row or wide white margins. Digits or background enclosed because of tilt are allowed. This is a project convention, not a uniform author rule."
+}

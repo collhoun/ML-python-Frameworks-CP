@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import f1_score, cohen_kappa_score
+from sklearn.metrics import cohen_kappa_score, confusion_matrix, f1_score
 
 from .rureviews_data import file_hash, normalize, write_json, CLASSES
 
@@ -31,6 +31,22 @@ def stats(scores):
     avg, sd = mean(scores), stdev(scores)
     radius = 2.776445105*sd/len(scores)**.5
     return dict(mean=avg,sd=sd,descriptive_t95=[avg-radius,avg+radius])
+
+
+def check_agreement(path, source_ids):
+    """Compare the two columns from revision 582 before filtering or reconciliation."""
+    pairs = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if list(pairs.columns) != ['review_id', 'annotator_1', 'annotator_2']:
+        raise ValueError(f'Unexpected columns in {path}')
+    ids = 'ozon-' + pairs.review_id.str.zfill(3)
+    if not ids.is_unique or set(ids) != set(source_ids):
+        raise ValueError('Expected one pair of labels per original Ozon review')
+    a, b = pairs.annotator_1, pairs.annotator_2
+    if not (a.isin(CLASSES) & b.isin(CLASSES)).all():
+        raise ValueError('Missing or unknown sentiment in pre-agreement labels')
+    return dict(matrix=confusion_matrix(a, b, labels=CLASSES).tolist(),
+                agreement=float((a == b).mean()),
+                kappa=float(cohen_kappa_score(a, b, labels=CLASSES)))
 
 
 def check_reviews():
@@ -84,10 +100,8 @@ def check_reviews():
         assert len(t['cv'][case])==5 and (TXT/(case+'.joblib')).is_file()
         for suffix,key in [('', 'macro_f1'),('_noisy','noisy_macro_f1')]:
             assert abs(f1_score(preds.sentiment,preds[case+suffix],average='macro')-v[key])<1e-9
-    # Matrix transcribed from the archived team report, before reconciliation.
-    matrix = [[69,11,0],[2,17,5],[0,7,43]]
-    a,b = zip(*[(i,j) for i,r in enumerate(matrix) for j,n in enumerate(r) for _ in range(n)])
-    return dict(trigram_audit=audit,agreement=float(np.trace(matrix)/np.sum(matrix)),kappa=float(cohen_kappa_score(a,b)),
+    agreement = check_agreement(TXT/'ozon_before_agreement.csv', hand)
+    return dict(trigram_audit=audit, **agreement,
                 cv={k:stats([v['macro_f1'] for v in group]) for k,group in t['cv'].items()})
 
 

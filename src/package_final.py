@@ -1,14 +1,105 @@
-"""Build local archives with relative paths. Never upload them automatically."""
-from pathlib import Path
+"""Build and verify the three delivery archives, using only project-relative names."""
 import argparse
 import hashlib
 import json
-from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
-ROOT = Path('data/final/archives')
+BASE = Path(__file__).resolve().parents[1]
+ROOT = BASE / 'data/final/archives'
 TEXT = Path('data/final/text')
 IMAGES = Path('data/final/images')
 MANUAL = Path('data/annotation/barcodes')
+SYNTHETIC = Path('data/synthetic/barcodes/full_3200')
+REPORT = Path('reports/final')
+
+
+def reviews():
+    yield Path('data/women-clothing-accessories.3-class.balanced.csv')
+    source = Path('data/annotation/reviews')
+    yield source / 'ozon_snapshot.json'
+    yield source / 'ozon_prelabels_155_174.csv'
+    yield source / 'ozon_scibox_2026-12-23.csv'
+    for person in ('A', 'B'):
+        yield source / 'independent' / f'blind_{person}.json'
+        yield source / 'independent' / f'extra_blind_{person}.json'
+    for name in (
+        'ozon_annotated.jsonl', 'ozon_before_agreement.csv', 'rureviews_mix.zip',
+        'audit_reviews.jsonl', 'audit_summary.json', 'split.csv', 'split_summary.json',
+        'small.jsonl', 'full.jsonl', 'predictions.jsonl', 'extra_predictions.jsonl',
+    ):
+        yield TEXT / name
+    for fold in range(-1, 5):
+        yield TEXT / f'split_{fold}.json'
+    for size in ('small', 'full'):
+        for case in ('base', 'manual', 'synthetic', 'joint'):
+            yield TEXT / f'{size}_{case}.joblib'
+    for case in ('all_syn', 'all_joint'):
+        yield TEXT / f'small_{case}.joblib'
+
+
+def barcodes():
+    yield Path('data/sources/barcode_bb.zip')
+    for person in (1, 2):
+        yield MANUAL / f'exports/annotator_{person}/barcodes_annotator_{person}.json'
+    # Keep both copies in each duplicate pair to reconcile the original task IDs.
+    for i in range(1, 173):
+        options = [MANUAL / 'images' / f'new_barcode_{i}.{ext}' for ext in ('jpg', 'jpeg')]
+        matches = [p for p in options if (BASE / p).is_file()]
+        if len(matches) != 1:
+            raise ValueError(f'Expected one JPEG for new_barcode_{i}, found {matches}')
+        yield matches[0]
+    for name in ('classes.txt', 'manifest.json', 'preview.png'):
+        yield SYNTHETIC / name
+    for i in range(1, 3201):
+        yield SYNTHETIC / 'images' / f'synthetic_barcode_{i:05}.jpg'
+        yield SYNTHETIC / 'labels' / f'synthetic_barcode_{i:05}.txt'
+    for name in ('manifest.json', 'pixels.npy', 'splits.json', 'predictions.json', 'extra_predictions.json'):
+        yield IMAGES / name
+    for model in ('base', 'manual', 'synthetic', 'joint', 'full_base', 'full_synthetic', 'all_joint', 'all_syn'):
+        yield IMAGES / f'{model}.pt'
+
+
+def coursework():
+    for name in (
+        'README.md', 'pyproject.toml', 'uv.lock', 'requirements-coursework.txt', 'requirements-final-text.txt',
+        'scripts/start_label_studio.sh', 'notebooks/01_rureviews_eda.ipynb', 'notebooks/02_barcodes_eda.ipynb',
+        'docs/data_provenance.md', 'reports/eda_metrics.json', 'reports/environment.txt',
+        'reports/rureviews_mix_20k/audit_labels.json', 'reports/rureviews_mix_20k/results.json',
+        'reports/rureviews_mix_20k/audit_summary.json',
+    ):
+        yield Path(name)
+    for module in (
+        'barcode_experiments', 'barcode_synthesis', 'blind_reviews', 'assemble_barcodes', 'source_features', 'text_loss', 'image_loss', 'plot_losses', 'check_six', 'corpus_quality',
+        'extra_images', 'extra_reviews', 'final_report', 'final_reviews', 'final_visuals',
+        'grid_control', 'grid_detector', 'package_final', 'report_layout', 'review_experiments',
+        'review_generation', 'review_language', 'review_synthesis', 'rureviews_data', 'rureviews_experiment',
+        'rureviews_generators', 'rureviews_low_data', 'rureviews_mix_experiment', 'rureviews_synthetic', 'verify_final',
+    ):
+        yield Path('src') / f'{module}.py'
+    for name in (
+        'README.md', 'codebook.md', 'barcodes.md', 'barcodes.xml', 'reviews.xml', 'reviews_with_rating.xml',
+        'kaist_bbox_examples.png', 'kaist_bbox_check.json',
+    ):
+        yield Path('docs/annotation') / name
+    for name in ('README.md', 'data_provenance.md', 'environment.txt', 'eda_metrics.json'):
+        yield Path('docs/eda_barcodes') / name
+    for pattern in ('docs/eda_barcodes/tables/[a-z]*.tsv', 'docs/eda_barcodes/figures/[0-9][0-9]_*.png',
+                    'reports/figures/[0-9][0-9]_*.png', 'reports/final/protocols/[0-9][0-9]_*.md'):
+        yield from (p.relative_to(BASE) for p in BASE.glob(pattern))
+    for name in (
+        'Курсовая работа.docx', 'Курсовая работа.pdf', 'Защита.md', 'Протокол.md',
+        'audit_summary.json', 'checks.json', 'fid.json', 'trigram_audit.json', 'image_control.json',
+        'source_features.json', 'text_loss.json', 'image_loss.json', 'figures/text_losses.png', 'figures/image_losses.png',
+        'figures/validation_losses.png', 'extra_images.json', 'extra_reviews.json', 'images.json', 'reviews.json', 'six.json',
+        'logs/control.log', 'logs/detector.log', 'logs/reviews.log', 'logs/extra_images.txt', 'logs/extra_reviews.txt',
+        'protocols/qwen.jsonl', 'figures/examples.png', 'figures/image_umap.png', 'figures/images_curve.png',
+        'figures/reviews_curve.png', 'figures/reviews_tsne.png',
+    ):
+        yield REPORT / name
+    for i in range(1, 4):
+        yield REPORT / 'figures' / f'scibox_{i}.jpg'
 
 
 def photo_for_archive(path):
@@ -37,8 +128,12 @@ def photo_for_archive(path):
 
 
 def anonymous_export(path):
+    """Keep annotation results and timing, excluding account profiles and free-form metadata."""
     tasks = json.loads(path.read_text(encoding='utf8'))
     for task in tasks:
+        task['drafts'] = []
+        task['comment_authors'] = []
+        task['meta'] = {}
         for item in task['annotations']:
             person = item.get('completed_by')
             if isinstance(person, dict):
@@ -46,64 +141,67 @@ def anonymous_export(path):
     return json.dumps(tasks, ensure_ascii=False).encode('utf8')
 
 
-def members(paths):
-    for path in map(Path,paths):
-        if not path.exists():
-            raise FileNotFoundError(path)
-        for p in sorted(path.rglob('*')) if path.is_dir() else [path]:
-            if p.is_file() and not p.is_symlink() and not any(x.startswith('.') or x=='__pycache__' for x in p.parts):
-                yield p
+def public_content(path):
+    source = BASE / path
+    if path.parent == MANUAL / 'images':
+        return photo_for_archive(source)
+    if MANUAL / 'exports' in path.parents:
+        return anonymous_export(source)
+    # Environment versions are relevant to EDA, the local virtualenv path is not.
+    if path == Path('reports/eda_metrics.json'):
+        metrics = json.loads(source.read_text(encoding='utf8'))
+        metrics['environment'].pop('executable', None)
+        return (json.dumps(metrics, indent=2, ensure_ascii=False) + '\n').encode('utf8')
+    if path == Path('reports/environment.txt'):
+        lines = source.read_bytes().splitlines(keepends=True)
+        return b''.join(line for line in lines if not line.startswith(b'executable='))
+    return None
 
 
-def package(name,paths):
-    ROOT.mkdir(exist_ok=True,parents=True)
-    dest=ROOT/(name+'.zip')
-    stage=dest.with_suffix('.tmp')
-    files=sorted(set(members(paths)))
-    with ZipFile(stage,'w',compression=ZIP_DEFLATED,compresslevel=4) as z:
-        for p in files:
-            if p.parent == MANUAL/'images':
-                z.writestr(p.as_posix(),photo_for_archive(p),compress_type=ZIP_STORED)
-                continue
-            if MANUAL/'exports' in p.parents:
-                z.writestr(p.as_posix(),anonymous_export(p))
-                continue
-            store=p.suffix.lower() in {'.zip','.jpg','.jpeg','.png','.docx','.pdf','.joblib'}
-            z.write(p,arcname=p.as_posix(),compress_type=ZIP_STORED if store else ZIP_DEFLATED)
-    with ZipFile(stage) as z:
-        if z.testzip() or z.namelist()!=[p.as_posix() for p in files]:
-            raise ValueError('Archive verification failed')
-    stage.replace(dest)
-    with dest.open('rb') as f:
-        digest=hashlib.file_digest(f,'sha256').hexdigest()
-    dest.with_suffix('.sha256').write_text(digest+'  '+dest.name+'\n')
-    print(dest,len(files),dest.stat().st_size,digest,flush=True)
+def package(name, paths, output_dir):
+    files = sorted(paths, key=Path.as_posix)
+    for path in files:
+        source = BASE / path
+        if source.resolve(strict=True) != source or not source.is_file():
+            raise ValueError(f'Not a regular project file: {path}')
+    output_dir.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=output_dir) as tmp:
+        stage = Path(tmp) / f'{name}.zip'
+        with ZipFile(stage, 'w', compression=ZIP_DEFLATED, compresslevel=4) as z:
+            for path in files:
+                source = BASE / path
+                member = path.as_posix()
+                store = path.suffix.lower() in {'.zip', '.jpg', '.jpeg', '.png', '.docx', '.pdf', '.joblib'}
+                mode = ZIP_STORED if store else ZIP_DEFLATED
+                payload = public_content(path)
+                if payload is None:
+                    z.write(source, member, compress_type=mode)
+                else:
+                    info = ZipInfo.from_file(source, member)
+                    z.writestr(info, payload, compress_type=mode)
+        with ZipFile(stage) as z:
+            if z.namelist() != [p.as_posix() for p in files] or z.testzip() is not None:
+                raise ValueError(f'Archive verification failed: {name}')
+        with stage.open('rb') as f:
+            digest = hashlib.file_digest(f, 'sha256').hexdigest()
+        checksum = stage.with_suffix('.sha256')
+        checksum.write_text(f'{digest}  {stage.name}\n', encoding='ascii')
+        dest = output_dir / stage.name
+        stage.replace(dest)
+        checksum.replace(dest.with_suffix('.sha256'))
+    print(dest, len(files), dest.stat().st_size, digest, flush=True)
 
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument('part',choices=['reviews','barcodes','project','all'],default='all',nargs='?')
-    which=parser.parse_args().part
-    if which in ['all','reviews']:
-        package('reviews',['data/women-clothing-accessories.3-class.balanced.csv',
-                'data/annotation/reviews/ozon_snapshot.json','data/annotation/reviews/independent/blind_A.json',
-                'data/annotation/reviews/independent/blind_B.json',TEXT])
-    if which in ['all','barcodes']:
-        package('barcodes',['data/sources/barcode_bb.zip','data/synthetic/barcodes/full_3200',
-                'data/annotation/barcodes/images','data/annotation/barcodes/exports/annotator_1/barcodes_annotator_1.json',
-                'data/annotation/barcodes/exports/annotator_2/barcodes_annotator_2.json',IMAGES])
-    if which in ['all','project']:
-        scripts=['barcode_experiments','barcode_synthesis','blind_reviews','corpus_quality','final_report','final_reviews',
-                 'final_visuals','grid_control','grid_detector','package_final','review_generation','rureviews_data',
-                 'rureviews_experiment','rureviews_generators','rureviews_low_data','rureviews_mix_experiment',
-                 'rureviews_synthetic','verify_final']
-        package('coursework',['README.md','requirements-coursework.txt','requirements-final-text.txt',
-            'materials/dataset_checks/kaist_bbox_examples.png','materials/dataset_checks/kaist_bbox_check.json',
-            'docs/annotation','docs/eda_barcodes','docs/data_provenance.md','reports/figures','reports/final',
-            'reports/rureviews_mix_20k/audit_labels.json','reports/rureviews_mix_20k/results.json',
-            'reports/rureviews_mix_20k/audit_summary.json',
-            *[Path('src')/(s+'.py') for s in scripts]])
+    parts = {'reviews': reviews, 'barcodes': barcodes, 'project': coursework}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('part', choices=[*parts, 'all'], default='all', nargs='?')
+    parser.add_argument('--output-dir', type=Path, default=ROOT)
+    args = parser.parse_args()
+    for part, inputs in parts.items():
+        if args.part in ('all', part):
+            package(inputs.__name__, inputs(), args.output_dir)
 
 
-if __name__=='__main__':
+if __name__ == '__main__':
     main()

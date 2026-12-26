@@ -1,7 +1,7 @@
 [project]
-name = "data-analisys-cp"
+name = "data-enrichment-coursework"
 version = "0.1.0"
-description = "Add your description here"
+description = "Сравнение ручного и синтетического обогащения данных для анализа тональности отзывов и локализации штрихкодов"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
