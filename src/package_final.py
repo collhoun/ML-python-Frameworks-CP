@@ -54,11 +54,17 @@ def barcodes():
         yield IMAGES / f'{model}.pt'
 
 
-def coursework():
+def coursework(include_notes=False):
+    if include_notes:
+        yield REPORT / "Выступление.md"
+        yield REPORT / "Защита.md"
+        yield REPORT / "protocols/README.md"
+        for path in sorted((BASE / REPORT / "protocols").glob("[0-9][0-9]_*.md")):
+            yield path.relative_to(BASE)
     for name in (
         'README.md', 'pyproject.toml', 'uv.lock', 'requirements-coursework.txt', 'requirements-final-text.txt',
         'scripts/start_label_studio.sh', 'notebooks/01_rureviews_eda.ipynb', 'notebooks/02_barcodes_eda.ipynb',
-        'docs/data_provenance.md', 'reports/eda_metrics.json', 'reports/environment.txt',
+        'docs/data_provenance.md', 'docs/eda_summary.md', 'reports/eda_metrics.json', 'reports/environment.txt',
     ):
         yield Path(name)
     for module in (
@@ -77,10 +83,10 @@ def coursework():
     for name in ('README.md', 'data_provenance.md', 'environment.txt', 'eda_metrics.json'):
         yield Path('docs/eda_barcodes') / name
     for pattern in ('docs/eda_barcodes/tables/[a-z]*.tsv', 'docs/eda_barcodes/figures/[0-9][0-9]_*.png',
-                    'reports/figures/[0-9][0-9]_*.png', 'reports/final/protocols/[0-9][0-9]_*.md'):
+                    'reports/figures/[0-9][0-9]_*.png'):
         yield from (p.relative_to(BASE) for p in BASE.glob(pattern))
     for name in (
-        'Курсовая работа.docx', 'Курсовая работа.pdf', 'Выступление.md', 'Защита.md', 'Протокол.md',
+        'Курсовая работа.docx', 'Курсовая работа.pdf', 'Протокол.md',
         'README.md', 'sources.zip', 'checks.json', 'fid.json', 'image_control.json', 'source_features.json',
         'image_loss.json', 'figures/image_losses.png', 'figures/validation_losses.png',
         'extra_images.json', 'images.json', 'six.json', 'logs/control.log', 'logs/detector.log',
@@ -204,10 +210,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('part', choices=[*parts, 'all'], default='all', nargs='?')
     parser.add_argument('--output-dir', type=Path, default=ROOT)
+    parser.add_argument('--include-notes', action='store_true',
+                        help='Включить локальный протокол диалогов и материалы выступления')
     args = parser.parse_args()
     for part, inputs in parts.items():
         if args.part in ('all', part):
-            package(inputs.__name__, inputs(), args.output_dir)
+            paths = coursework(args.include_notes) if inputs is coursework else inputs()
+            package(inputs.__name__, paths, args.output_dir)
 
 
 if __name__ == '__main__':
