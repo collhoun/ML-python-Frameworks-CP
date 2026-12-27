@@ -1,0 +1,80 @@
+{
+  "qwen": {
+    "negative": {
+      "n": 20,
+      "tone_matches": 20,
+      "natural": 15,
+      "unclear": 0
+    },
+    "neutral": {
+      "n": 20,
+      "tone_matches": 16,
+      "natural": 17,
+      "unclear": 0
+    },
+    "positive": {
+      "n": 20,
+      "tone_matches": 20,
+      "natural": 19,
+      "unclear": 0
+    },
+    "all": {
+      "n": 60,
+      "tone_matches": 56,
+      "natural": 51,
+      "unclear": 0
+    }
+  },
+  "synonym": {
+    "negative": {
+      "n": 10,
+      "tone_matches": 6,
+      "natural": 10,
+      "unclear": 0
+    },
+    "neutral": {
+      "n": 10,
+      "tone_matches": 1,
+      "natural": 10,
+      "unclear": 0
+    },
+    "positive": {
+      "n": 10,
+      "tone_matches": 10,
+      "natural": 10,
+      "unclear": 0
+    },
+    "all": {
+      "n": 30,
+      "tone_matches": 17,
+      "natural": 30,
+      "unclear": 0
+    }
+  },
+  "back_translation": {
+    "negative": {
+      "n": 10,
+      "tone_matches": 8,
+      "natural": 3,
+      "unclear": 2
+    },
+    "neutral": {
+      "n": 10,
+      "tone_matches": 4,
+      "natural": 5,
+      "unclear": 0
+    },
+    "positive": {
+      "n": 10,
+      "tone_matches": 5,
+      "natural": 4,
+      "unclear": 1
+    },
+    "all": {
+      "n": 30,
+      "tone_matches": 17,
+      "natural": 12,
+      "unclear": 3
+    }
+  }
+}

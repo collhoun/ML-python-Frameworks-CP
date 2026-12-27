@@ -1,0 +1,16 @@
+<View>
+  <Header value="Отзыв № $audit_id" />
+  <Text name="text" value="$review_text" />
+  <Header value="Какое впечатление выражено в тексте?" />
+  <Choices name="tone" toName="text" choice="single-radio" required="true">
+    <Choice value="Отрицательное" />
+    <Choice value="Нейтральное" />
+    <Choice value="Положительное" />
+    <Choice value="Смысл неясен" />
+  </Choices>
+  <Header value="Так мог бы написать покупатель? Опечатки допустимы, разрывы смысла учитываем." />
+  <Choices name="natural" toName="text" choice="single-radio" required="true">
+    <Choice value="Да" />
+    <Choice value="Нет" />
+  </Choices>
+</View>

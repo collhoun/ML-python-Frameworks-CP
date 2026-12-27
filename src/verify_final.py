@@ -1,4 +1,4 @@
-"""Check the two saved experiments, without fitting models. Run python -m src.verify_final."""
+"""Проверка сохранённых результатов по отзывам и изображениям без повторного обучения"""
 import hashlib
 import json
 import random
@@ -11,7 +11,14 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score, confusion_matrix, f1_score
 
-from .rureviews_data import file_hash, normalize, write_json, CLASSES
+from .run_sources import verify_input
+from .rureviews_data import (
+    file_hash,
+    normalize,
+    # check_six импортирует функцию записи результатов из этого модуля
+    write_json,  # noqa: F401
+    CLASSES,
+)
 
 OUT = Path('reports/final')
 IM = Path('data/final/images')
@@ -34,7 +41,7 @@ def stats(scores):
 
 
 def check_agreement(path, source_ids):
-    """Compare the two columns from revision 582 before filtering or reconciliation."""
+    """Сравниваем два столбца версии 582 до фильтрации и согласования меток"""
     pairs = pd.read_csv(path, dtype=str, keep_default_na=False)
     if list(pairs.columns) != ['review_id', 'annotator_1', 'annotator_2']:
         raise ValueError(f'Unexpected columns in {path}')
@@ -51,8 +58,9 @@ def check_agreement(path, source_ids):
 
 def check_reviews():
     t = read(OUT/'reviews.json')
-    assert t['complete'] and t['script']==file_hash(Path('src/final_reviews.py'))
-    assert t['generator']==file_hash(Path('src/review_generation.py'))
+    assert t['complete']
+    verify_input(Path('src/final_reviews.py'), t['script'])
+    verify_input(Path('src/review_generation.py'), t['generator'])
     for f,key in [('split.csv','split'),('ozon_annotated.jsonl','manual'),('rureviews_mix.zip','archive')]:
         assert file_hash(TXT/f)==t['provenance'][key+'_sha256']
     assert t['full_sha256']==file_hash(TXT/'full.jsonl')
@@ -108,7 +116,7 @@ def check_reviews():
 def check_images():
     result = read(OUT/'images.json')
     assert result['complete'] and result['pretrained'] is False
-    assert result['script_sha256']==file_hash(Path('src/grid_detector.py'))
+    verify_input(Path('src/grid_detector.py'), result['script_sha256'])
     assert result['manifest_sha256']==file_hash(IM/'manifest.json')
     m = read(IM/'manifest.json')
     assert file_hash(IM/'pixels.npy')==m['pixels_sha256']
@@ -157,7 +165,7 @@ def check_images():
     control = read(OUT/'image_control.json')
     assert control['training_script']==result['script_sha256']
     assert control['split_hash']==file_hash(IM/'splits.json')
-    assert control['script']==file_hash(Path('src/grid_control.py'))
+    verify_input(Path('src/grid_control.py'), control['script'])
     assert len(control['folds'])==5
     for fold,counts in control['folds'].items():
         assert counts['validation']==len(folds[fold]['eval'])
@@ -173,9 +181,6 @@ def check_images():
                 cv={k:stats([v['clean']['ap50'] for v in group]) for k,group in result['cv'].items()})
 
 
-if __name__=='__main__':
-    if not __debug__:
-        raise RuntimeError('Run without -O to enable integrity checks')
-    report = dict(images=check_images(),reviews=check_reviews())
-    write_json(OUT/'checks.json',report)
-    print('OK. Verified 6 image and 8 review test variants, clean and noisy. Five folds checked.')
+if __name__ == '__main__':
+    from .check_six import main
+    main()

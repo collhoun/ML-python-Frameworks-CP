@@ -1,4 +1,4 @@
-"""Prepare, generate and compare the RuReviews synthesis pilot."""
+"""Пилотный опыт с генерацией и проверкой синтетических отзывов"""
 
 import argparse
 import hashlib
@@ -104,7 +104,7 @@ def generate(args):
                     if counts[label] >= args.per_class:
                         break
                     size = min(args.batch_size, args.per_class - counts[label])
-                    # Preserve candidate order when the last batch needs only a few successes.
+                    # В последнем пакете сохраняем исходный порядок подходящих отзывов
                     batch = pending[start:start + args.batch_size]
                     source_ids, texts = zip(*batch, strict=True)
                     seeds = [generation_seed(args.method, source_id, round_number) for source_id in source_ids]

@@ -3,7 +3,7 @@ set -euo pipefail
 
 annotation_port="${1:-8080}"
 
-# Homebrew's parent Git repository must not be mistaken for Label Studio's source.
+# Ограничиваем поиск корня проекта, чтобы не захватить репозиторий Homebrew
 export GIT_CEILING_DIRECTORIES="/opt/homebrew/Cellar:/usr/local/Cellar${GIT_CEILING_DIRECTORIES:+:$GIT_CEILING_DIRECTORIES}"
 export LATEST_VERSION_CHECK=false
 export COLLECT_ANALYTICS=false

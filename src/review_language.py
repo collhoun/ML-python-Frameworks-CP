@@ -1,4 +1,4 @@
-"""Russian product and aspect phrases for generating fictional reviews."""
+"""Названия товаров и фразы для шаблонных отзывов"""
 
 PRODUCTS = (
     "летнее платье", "платье с поясом", "платье-рубашку", "трикотажное платье",
@@ -38,8 +38,8 @@ CONTEXT = (
     "Эту модель увидела случайно в подборке", "Сравнивала с похожей вещью из шкафа",
 )
 
-# Every clause is a standalone sentence and compatible with every product above.
-# The two clauses in a review always describe different aspects.
+# Каждая фраза подходит для любого товара из списка
+# Для двух предложений одного отзыва выбираем разные свойства товара
 ASPECTS = {
     "fit": {
         "negative": ["Посадка неудачная, пользоваться неудобно", "С размером совсем мимо, хотя сверялась с таблицей",

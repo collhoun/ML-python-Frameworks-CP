@@ -1,4 +1,4 @@
-"""Package the frozen, prepared YOLO input and code for Google Colab."""
+"""Упаковка кода и подготовленных данных для запуска YOLO в Google Colab"""
 
 import argparse
 import json

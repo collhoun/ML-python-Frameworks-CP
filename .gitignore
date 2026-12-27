@@ -370,3 +370,11 @@ $RECYCLE.BIN/
 !reports/final/logs/detector.log
 !reports/final/logs/reviews.log
 !reports/final/logs/control.log
+!reports/final/current/scores_*.csv
+!reports/final/current/comparisons_*.csv
+!reports/final/current/losses_*.csv
+
+# Локальные копии комплекта и распакованные графики
+/reports/submission/
+/reports/defense/
+/reports/final/Графики/

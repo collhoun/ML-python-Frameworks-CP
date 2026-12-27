@@ -1,7 +1,6 @@
-"""Draw the measured per-epoch loss for each reported composition."""
+"""Графики потерь детектора по эпохам, графики для отзывов строит experiments.ru20.report_plots"""
 import json
 from pathlib import Path
-from statistics import mean
 
 import matplotlib
 matplotlib.use("Agg")
@@ -9,8 +8,6 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, NullLocator
 
 OUT = Path(__file__).resolve().parents[1] / "reports" / "final"
-TEXT = ("small_base", "small_manual", "small_synthetic", "small_all_joint", "small_all_syn",
-        "full_base", "small_joint", "full_manual", "full_synthetic", "full_joint")
 IMAGE = ("base", "manual", "synthetic", "all_joint", "all_syn", "full_base", "joint", "full_synthetic")
 TITLES = ("1. Малая база", "2. Малая + ручная", "3. Малая + малая синтетика",
           "4. Малая + ручная + вся синтетика", "5. Малая + вся синтетика", "6. Полная база",
@@ -68,16 +65,6 @@ def draw(filename, series, names, titles, ylabel, ticks, validation=False, log=F
 
 def main():
     (OUT / "figures").mkdir(exist_ok=True)
-    runs = read("text_loss")["test"]
-    cv = read("reviews")["cv"] | read("extra_reviews")["cv"]
-    text = []
-    for key in TEXT:
-        assert len(cv[key]) == 5 and all(len(x["curve"]) == 6 for x in cv[key])
-        text.append(([p["train_loss"] for p in runs[key]["curve"]],
-                     [mean(row["curve"][i]["loss"] for row in cv[key]) for i in range(6)]))
-    draw("text_losses", text, ("Обучение итоговой модели", "Проверка, среднее по 5 разбиениям"),
-         TITLES + ("Полная + ручная", "Полная + вся синтетика", "Полная + обе добавки"),
-         "Логарифмическая потеря", range(1, 7))
     runs = read("images")["test"] | read("extra_images")["test"]
     fold = read("image_loss")
     assert fold["fold"] == 1 and fold["validation_rows"] == 238

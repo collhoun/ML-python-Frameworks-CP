@@ -1,4 +1,4 @@
-"""Replay the ten final text runs with an additional end-of-epoch training log loss."""
+"""Расчёт потерь после каждой эпохи для десяти ранних опытов с отзывами"""
 
 import json
 
@@ -13,7 +13,7 @@ from .final_reviews import LABELS, MIX, OUT, SEED, WORK, data, mix
 
 
 def replay(train, features, labels, test, noisy, truth, saved, clean_predictions, noisy_predictions):
-    # Same fixed six updates as rureviews_mix_experiment.fit, using averaged coefficients.
+    # Как и в rureviews_mix_experiment.fit, делаем шесть проходов и усредняем веса
     model = SGDClassifier(loss="log_loss", alpha=1e-5, learning_rate="constant", eta0=0.1,
                           average=True, random_state=SEED)
     rng = np.random.default_rng(SEED)
@@ -23,7 +23,7 @@ def replay(train, features, labels, test, noisy, truth, saved, clean_predictions
     for epoch, previous in enumerate(saved["curve"], 1):
         order = rng.permutation(train)
         model.partial_fit(features[order], labels[order], classes=LABELS)
-        # Both values measure multiclass log loss after the epoch, without an L2 penalty.
+        # После эпохи считаем обе логарифмические потери без штрафа L2
         train_loss = log_loss(labels[train], model.predict_proba(features[train]), labels=LABELS)
         test_loss = log_loss(truth, model.predict_proba(test), labels=LABELS)
         clean = model.predict(test)
@@ -55,7 +55,7 @@ def run():
     assert list(base.source_id) == ids["pool"] and list(manual.source_id) == ids["manual"]
     assert list(valid.source_id) == ids["valid"] and set(ids["pool"]).isdisjoint(ids["valid"])
 
-    # Hashing has no learned vocabulary. Share the same features across all ten variants.
+    # Хеширование не требует обучения словаря, поэтому признаки общие для всех вариантов
     parts = [base, manual, *(pd.read_json(WORK / name, lines=True) for name in ("small.jsonl", "full.jsonl"))]
     frame = pd.concat([p[["review", "sentiment"]] for p in parts], ignore_index=True)
     assert set(frame.review.map(data.normalize)).isdisjoint(valid.normalized)

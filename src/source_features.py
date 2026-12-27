@@ -1,4 +1,4 @@
-"""Summarize document frequencies and the appearance of original images."""
+"""Частоты слов в отзывах и характеристики исходных фотографий"""
 import csv
 import json
 import re

@@ -1,4 +1,4 @@
-"""Render the report in isolation, using real page starts for the contents."""
+"""Сборка PDF с номерами страниц в содержании по готовой вёрстке"""
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -68,7 +68,7 @@ def _normalize(text):
 
 
 def _save(doc, path, pages, word_count):
-    # Word's default template has stale extended properties.
+    # В шаблоне Word остаётся старая статистика документа
     raw = path.with_suffix('.draft.docx')
     doc.save(raw)
     with ZipFile(raw) as src, ZipFile(path, 'w') as dst:
@@ -110,7 +110,7 @@ def render(report, output):
             env["FONTCONFIG_FILE"] = str(config)
         words = pages = 0
         for _ in range(5):
-            report.counts.text = (f'Объём отчёта — {pages} с., {report.figures} рис., '
+            report.counts.text = (f'Объём отчёта составляет {pages} с., {report.figures} рис., '
                                   f'{report.tables} табл., 8 источников, 7 приложений.')
             _save(doc, path, pages, words)
             pdf.unlink(missing_ok=True)

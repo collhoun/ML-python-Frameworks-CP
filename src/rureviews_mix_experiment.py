@@ -1,4 +1,4 @@
-"""Audit and compare the Colab RuReviews mixture on the frozen real splits."""
+"""Проверка отзывов из Colab и оценка моделей на одних и тех же реальных данных"""
 
 import argparse
 import json

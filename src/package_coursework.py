@@ -1,4 +1,4 @@
-"""Package local coursework datasets without publishing private annotation data."""
+"""Сборка учебных наборов без личных данных разметчиков"""
 
 import json
 from pathlib import Path
@@ -49,7 +49,7 @@ def image_bundle(archive):
     rows, _, _ = assemble()
     manual = [r for r in rows if r['part'] == 'manual']
     source_images = DATA / 'annotation/barcodes/images'
-    # Both filenames are needed to replay and verify the annotation join.
+    # Для сверки разметки нужны оба исходных имени файла
     photo_paths = sorted(p for p in source_images.iterdir() if p.stem.startswith('new_barcode_') and p.stem != 'new_barcode_118')
     if len(photo_paths) != 171:
         raise ValueError('Expected 170 unique manual photos and the verified 123/124 alias')

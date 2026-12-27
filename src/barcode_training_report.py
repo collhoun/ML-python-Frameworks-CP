@@ -1,4 +1,4 @@
-"""Summarize actually saved barcode runs; never substitute planned metrics."""
+"""Сводка по сохранённым результатам обучения детектора штрихкодов"""
 
 import csv
 import json

@@ -1,4 +1,4 @@
-"""Compare four enrichment strategies and an equal-volume control on RuReviews."""
+"""Сравнение четырёх способов обогащения RuReviews и контроля с равным объёмом данных"""
 
 import argparse
 import platform
@@ -221,7 +221,7 @@ def typo_validation(validation):
 
 
 def paired_interval(truth, reference, candidate, simulations=2_000):
-    # Each retained original review represents one distinct normalized-text group.
+    # Оставляем по одному отзыву на каждый вариант нормализованного текста
     labels = {label: index for index, label in enumerate(CLASSES)}
     y = truth.map(labels).to_numpy()
     left = reference.map(labels).to_numpy()

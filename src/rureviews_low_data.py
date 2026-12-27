@@ -1,4 +1,4 @@
-"""Compare manual and synonym enrichment on small RuReviews training samples."""
+"""Сравнение ручной разметки и синонимических замен при малом объёме RuReviews"""
 
 import argparse
 from collections import Counter

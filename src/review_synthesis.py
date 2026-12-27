@@ -1,4 +1,4 @@
-"""Compose new Russian product reviews and export a balanced TSV dataset."""
+"""Генерация шаблонных отзывов и запись сбалансированной выборки в TSV"""
 
 import argparse
 from collections import Counter, defaultdict

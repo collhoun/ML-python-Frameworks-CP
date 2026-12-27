@@ -1,4 +1,4 @@
-"""Join the submitted archive volumes and verify SHA-256 before extracting."""
+"""Сборка архива фотографий из частей и проверка контрольной суммы SHA-256"""
 import argparse
 from hashlib import sha256
 from pathlib import Path

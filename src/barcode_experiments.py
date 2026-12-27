@@ -1,4 +1,4 @@
-"""Train and evaluate a single-barcode detector on real and enriched data."""
+"""Подготовка кадров и проверка детектора одного штрихкода на снимке"""
 
 from collections import defaultdict
 from contextlib import nullcontext
@@ -19,7 +19,7 @@ try:
     from pillow_heif import register_heif_opener
     register_heif_opener()
 except ImportError:
-    pass  # Exported YOLO bundles contain JPEGs; original manual photos may need HEIC.
+    pass  # для готового архива JPEG достаточно, HEIC нужен только для исходных фото
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupKFold
@@ -67,7 +67,8 @@ def manual_boxes(person):
                 raise ValueError(f'Unexpected label or rotation: {name}')
             boxes.append([v['x'], v['y'], v['x'] + v['width'], v['y'] + v['height']])
         r = annotation['result'][0]
-        index = int(match[1]); assert index not in output
+        index = int(match[1])
+        assert index not in output
         output[index] = (np.array(boxes) * .01, (r['original_width'], r['original_height']), annotation.get('lead_time'))
     return output
 
@@ -96,7 +97,8 @@ def assemble():
     real = []
     excluded = defaultdict(int)
     for name in sorted(images, key=lambda name: (not name.startswith('single_test/'), name)):
-        row = images[name]; box = rects[name]
+        row = images[name]
+        box = rects[name]
         part = 'test' if row['folder'] == 'single_test' else 'train'
         if row['pixel_sha256'] in seen:
             excluded['exact_pixel_duplicate'] += 1
@@ -111,8 +113,8 @@ def assemble():
 
     photos = {int(p.stem.rsplit('_', 1)[1]): p for p in (MANUAL / 'images').iterdir() if p.stem.startswith('new_barcode_')}
     a, b = manual_boxes(1), manual_boxes(2)
-    # Different filenames cannot establish that two tasks show the same photo.
-    # Only reconcile the known numbering issue when BOTH actual files match.
+    # Номер в имени файла может отличаться у одного и того же снимка
+    # При расхождении номеров сверяем содержимое обоих файлов
     if a.keys() - b.keys() == {123} and b.keys() - a.keys() == {124}:
         if 123 in photos and 124 in photos and sha256(photos[123].read_bytes()).digest() == sha256(photos[124].read_bytes()).digest():
             b[123] = b.pop(124)
@@ -121,7 +123,8 @@ def assemble():
     h, agreement = [], []
     manual_seen = {row['pixel_sha256'] for row in images.values()}
     for index in sorted(a.keys() & b.keys()):
-        first, dims, t1 = a[index]; second, dims2, t2 = b[index]
+        first, dims, t1 = a[index]
+        second, dims2, t2 = b[index]
         compatible = abs(dims[0] / dims[1] - dims2[0] / dims2[1]) < .01
         single_pair = compatible and len(first) == len(second) == 1
         overlap = float(iou(first[0], second[0])) if single_pair else None
@@ -184,7 +187,8 @@ def proposals(image):
         along = np.abs(gx * np.cos(theta) + gy * np.sin(theta))
         across = np.abs(-gx * np.sin(theta) + gy * np.cos(theta))
         heat = np.maximum(cv2.blur(along - across * .85, (7, 7)), 0)
-        gradients.append(along); anisotropy.append(heat)
+        gradients.append(along)
+        anisotropy.append(heat)
         for level in (0.25, 0.48):
             cut = max(8.0, float(heat.max()) * level)
             mask = cv2.morphologyEx((heat > cut).astype(np.uint8), cv2.MORPH_CLOSE, close)
@@ -194,7 +198,8 @@ def proposals(image):
                 if min(w, h) < 4 or w * h < 28 or w * h > SIZE**2 * .65:
                     continue
                 for scale in (0.85, 1.0, 1.20):
-                    margin_x = round(w * (scale - 1) / 2); margin_y = round(h * (scale - 1) / 2)
+                    margin_x = round(w * (scale - 1) / 2)
+                    margin_y = round(h * (scale - 1) / 2)
                     rects.add((max(0, x - margin_x), max(0, y - margin_y), min(SIZE, x + w + margin_x), min(SIZE, y + h + margin_y)))
     rects.add((SIZE // 4, SIZE // 4, SIZE * 3 // 4, SIZE * 3 // 4))
     b = np.array(sorted(rects), dtype=np.int32)
@@ -301,14 +306,16 @@ def main():
         pending.replace(OUT / 'image_results.json')
 
     def run_group(sets, val, saved):
-        clean_view = pack(clean, val); noise_view = pack(damaged, val)
+        clean_view = pack(clean, val)
+        noise_view = pack(damaged, val)
         for name, train in sets.items():
             started = perf_counter()
             bundle = fit(clean, np_truth, train)
             duration = perf_counter() - started
             boxes, conf = predict(bundle, clean_view)
             nb, nc = predict(bundle, noise_view)
-            overlaps = iou(boxes, np_truth[val]); noise_overlaps = iou(nb, np_truth[val])
+            overlaps = iou(boxes, np_truth[val])
+            noise_overlaps = iou(nb, np_truth[val])
             observed = {'n_train': len(train), 'fit_seconds': duration, 'clean': metrics(overlaps, conf), 'noisy': metrics(noise_overlaps, nc)}
             if not saved:
                 epochs = []

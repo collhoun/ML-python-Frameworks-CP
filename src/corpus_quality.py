@@ -1,4 +1,4 @@
-"""Measure visual distance and plot reproducible projections of enrichment sources."""
+"""Сравнение изображений по FID и проекция признаков на плоскость"""
 
 import argparse
 from contextlib import nullcontext
@@ -30,17 +30,19 @@ def umap_figure(groups, name, reference_label):
     start = 0
     labels = (reference_label, 'Ручное пополнение', 'Синтетика')
     for data, title, color in zip(groups, labels, COLORS):
-        points = fit[start:start+len(data)]; start += len(data)
+        points = fit[start:start+len(data)]
+        start += len(data)
         ax.scatter(*points.T, color=color, s=19, alpha=.72, label=title)
-    ax.set_xlabel('UMAP 1'); ax.set_ylabel('UMAP 2')
+    ax.set_xlabel('UMAP 1')
+    ax.set_ylabel('UMAP 2')
     ax.legend(loc='best', frameon=False)
     fig.savefig(FIG / f'{name}.png', dpi=170)
     plt.close(fig)
 
 
 def fid(a, b):
-    # The nonzero covariance-product square-root eigenvalues are the
-    # singular values of the cross-product of centered sample matrices.
+    # Ненулевые собственные значения корня из произведения ковариаций
+    # равны сингулярным значениям перекрёстного произведения центрированных матриц
     mean_gap = np.sum((a.mean(axis=0) - b.mean(axis=0))**2)
     x = (a - a.mean(axis=0)) / np.sqrt(len(a) - 1)
     y = (b - b.mean(axis=0)) / np.sqrt(len(b) - 1)
@@ -97,9 +99,12 @@ def image_quality(count=256):
 
     hand_sample = [hand[i] for i in rng.choice(len(hand), min(120, len(hand)), replace=False)]
     with (ZipFile(ARCHIVE) if ARCHIVE.exists() else nullcontext(None)) as archive:
-        a = vectors(refer, archive); print('FID real reference complete', flush=True)
-        b = vectors(other, archive); print('FID real control complete', flush=True)
-        c = vectors(syn, archive); print('FID synthetic complete', flush=True)
+        a = vectors(refer, archive)
+        print('FID real reference complete', flush=True)
+        b = vectors(other, archive)
+        print('FID real control complete', flush=True)
+        c = vectors(syn, archive)
+        print('FID synthetic complete', flush=True)
         h = vectors(hand_sample, archive)
     weights = Path(torch.hub.get_dir()) / 'checkpoints/pt_inception-2015-12-05-6726825d.pth'
     with weights.open('rb') as stream:

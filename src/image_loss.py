@@ -1,4 +1,4 @@
-"""Replay fold 1 from scratch to measure both loss curves without using test images."""
+"""Повтор первого разбиения для расчёта потерь на обучении и проверке"""
 import argparse
 import hashlib
 import json
@@ -9,6 +9,7 @@ import torch
 from sklearn.model_selection import GroupKFold
 
 import grid_detector as g
+from run_sources import verify_input
 
 
 def read(path):
@@ -16,7 +17,7 @@ def read(path):
 
 
 def first_fold(device):
-    """Check the stored groups and preserve the training order used in the three runs."""
+    """Сверяем группы и порядок кадров с сохранённым разбиением"""
     meta = read(g.DATA / 'manifest.json')
     saved = read(g.DATA / 'splits.json')['1']
     kept = [i for i, r in enumerate(meta['rows']) if r['part'] in ('train', 'manual', 'synthetic')]
@@ -39,12 +40,12 @@ def first_fold(device):
     for idx in variants.values():
         assert len(set(idx)) == len(idx) and set(groups[val]).isdisjoint(groups[idx])
 
-    # Match the number of updates with the control in grid_control.run.
+    # Число шагов в контрольном запуске должно совпасть с grid_control.run
     shuffle = np.random.default_rng(g.SEED + 1).permutation(real)
     variants["full_repeat"] = np.resize(shuffle, len(real) + len(synth))
     assert set(variants["full_repeat"]) == set(real)
 
-    # Materialise only the development subset and verify its per-frame checksums.
+    # Загружаем только кадры для обучения и проверки, затем сверяем их хеши
     pixels = np.load(g.DATA / 'pixels.npy', mmap_mode='r', allow_pickle=False)[kept]
     assert all(hashlib.sha256(a.tobytes()).hexdigest() == r['sha256']
                for a, r in zip(pixels, rows, strict=True))
@@ -61,7 +62,7 @@ def validation_loss(model, x, y):
 
 
 def replay(x, y, train, vx, vy):
-    """Same initialisation, optimiser, batch order and schedule as grid_detector.train."""
+    """Повторяем инициализацию, порядок пакетов и шаги оптимизатора из grid_detector.train"""
     torch.manual_seed(g.SEED)
     model = g.Detector().to(x.device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.002)
@@ -92,7 +93,8 @@ def run(device):
     control = read(g.OUT / 'image_control.json')
     assert main['manifest_sha256'] == g.fingerprint(g.DATA / 'manifest.json')
     assert extra['splits'] == control['split_hash'] == g.fingerprint(g.DATA / 'splits.json')
-    assert main['script_sha256'] == extra['detector'] == control['training_script'] == g.fingerprint(Path(g.__file__))
+    assert main['script_sha256'] == extra['detector'] == control['training_script']
+    verify_input(Path(g.__file__), main['script_sha256'])
     assert all((r['seed'], r['epochs']) == (g.SEED, g.EPOCHS) for r in (main, extra, control))
     x, y, variants, val = first_fold(device)
     vx, vy = x[val], y[val]
@@ -100,7 +102,7 @@ def run(device):
     for case, train in variants.items():
         curve, ap50 = replay(x, y, train, vx, vy)
         if case.startswith('full_'):
-            # The control retained AP50, but not a training curve for each fold.
+            # В контрольном запуске для каждого разбиения сохранена только AP50
             reference = control['ap50'][case.removeprefix('full_')][0]
             max_delta = None
         else:

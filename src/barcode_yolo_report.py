@@ -1,4 +1,4 @@
-"""Validate and summarize the completed six-variant Colab experiment."""
+"""Проверка результатов шести вариантов обучения YOLO в Colab"""
 
 import csv
 import hashlib

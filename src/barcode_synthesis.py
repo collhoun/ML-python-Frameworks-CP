@@ -1,4 +1,4 @@
-"""Render synthetic EAN-13 scenes and export tight, axis-aligned YOLO boxes."""
+"""Генерация сцен с EAN-13 и сохранение прямоугольников в формате YOLO"""
 
 import argparse
 from collections import Counter

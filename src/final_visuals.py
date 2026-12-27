@@ -1,4 +1,4 @@
-"""Figures and distribution checks. No fitting on the classifier's test labels."""
+"""Графики и сравнение распределений без обучения на тестовых метках"""
 import argparse
 import json
 from pathlib import Path

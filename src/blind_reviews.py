@@ -1,4 +1,4 @@
-"""Create independent review queues and compare two submitted Label Studio exports."""
+"""Подготовка двух независимых очередей и сравнение выгрузок Label Studio"""
 import argparse
 import csv
 import json

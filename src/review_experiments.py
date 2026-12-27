@@ -1,4 +1,4 @@
-"""Five-fold sentiment comparison and held-out tests on real RuReviews."""
+"""Оценка тональности на пяти разбиениях и отдельном тесте RuReviews"""
 
 import csv
 from collections import Counter, defaultdict
@@ -108,7 +108,8 @@ def fit(x, y, train, val, noisy):
         probs = model.predict_proba(x[val])
         curve.append({'epoch': epoch + 1, 'validation_f1': score(y[val], probs.argmax(axis=1)),
                       'validation_loss': float(log_loss(y[val], probs, labels=np.arange(3)))})
-    pred = model.predict(x[val]); damaged = model.predict(noisy)
+    pred = model.predict(x[val])
+    damaged = model.predict(noisy)
     result = {'n_train': len(train), 'f1': score(y[val], pred), 'f1_noisy': score(y[val], damaged),
               'f1_by_class': f1_score(y[val], pred, labels=np.arange(3), average=None, zero_division=0).tolist(),
               'confusion': confusion_matrix(y[val], pred, labels=np.arange(3)).tolist(),
@@ -146,7 +147,8 @@ def main():
     rows = real + manual + synth
     names, texts, marks = map(list, zip(*rows))
     labels = np.array([LABELS.index(label) for label in marks])
-    real_indices = np.arange(len(real)); h = np.arange(len(real), len(real) + len(manual))
+    real_indices = np.arange(len(real))
+    h = np.arange(len(real), len(real) + len(manual))
     s = np.arange(len(real) + len(manual), len(rows))
     h_dist = [int(np.sum(labels[h] == label)) for label in range(3)]
     pool, test = train_test_split(real_indices, test_size=0.2, random_state=SEED, stratify=labels[real_indices])

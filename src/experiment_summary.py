@@ -1,4 +1,4 @@
-"""Summarize completed experiments, confidence intervals, and report figures."""
+"""Сводка пилотных опытов, доверительные интервалы и графики"""
 
 from collections import defaultdict
 import json
@@ -30,8 +30,11 @@ def finish(fig, name):
 
 def paired(text, image, groups, rounds=220):
     rng = np.random.default_rng(42)
-    y = np.array(text['true']); a = np.array(text['pred']['full_base']['clean']); b = np.array(text['pred']['full_synthetic']['clean'])
-    ix = np.arange(len(y)); text_diff = []
+    y = np.array(text['true'])
+    a = np.array(text['pred']['full_base']['clean'])
+    b = np.array(text['pred']['full_synthetic']['clean'])
+    ix = np.arange(len(y))
+    text_diff = []
     for _ in range(rounds):
         s = rng.choice(ix, len(ix), replace=True)
         text_diff.append(score(y[s], b[s]) - score(y[s], a[s]))
@@ -76,7 +79,9 @@ def main():
     fig, ax = plt.subplots(figsize=(7, 3.45), layout='constrained')
     ax.hist(overlaps, bins=np.linspace(.5, 1, 16), color=PALETTE[0], edgecolor='white')
     ax.axvline(agreement['median'], color=PALETTE[1], label=f"Медиана {agreement['median']:.3f}")
-    ax.set_xlabel('IoU рамок двух участников'); ax.set_ylabel('Фотографии'); ax.legend(frameon=False)
+    ax.set_xlabel('IoU рамок двух участников')
+    ax.set_ylabel('Фотографии')
+    ax.legend(frameon=False)
     finish(fig, 'manual_boxes_iou')
     for mode, values in (('text', text),('image', image)):
         fig, ax = plt.subplots(figsize=(8.0, 4.0), layout='constrained')
@@ -85,7 +90,9 @@ def main():
         x = np.arange(len(CASES))
         ax.bar(x-.19, raw, .36, color=PALETTE[0], label='Чистый тест')
         ax.bar(x+.19, noisy, .36, color='#9eb7cb', label='Тот же тест с шумом')
-        ax.set_xticks(x, NAMES, fontsize=8); ax.set_ylim(0, 1); ax.legend(frameon=False)
+        ax.set_xticks(x, NAMES, fontsize=8)
+        ax.set_ylim(0, 1)
+        ax.legend(frameon=False)
         ax.set_ylabel('Macro-F1' if mode=='text' else 'AP при IoU 0,50')
         finish(fig, f'{mode}_test')
 
@@ -107,10 +114,17 @@ def main():
     matrix = np.array(text['test']['full_base']['confusion'])
     chart = ax.imshow(matrix, cmap='Blues')
     for i in range(3):
-        for j in range(3):ax.text(j,i, str(matrix[i,j]),ha='center',va='center',color='white' if matrix[i,j]>matrix.max()/2 else '#172336')
+        for j in range(3):
+            ax.text(
+                j, i, str(matrix[i, j]), ha='center', va='center',
+                color='white' if matrix[i, j] > matrix.max() / 2 else '#172336',
+            )
     axes = ['Отрицательный','Нейтральный','Положительный']
-    ax.set_xticks(range(3),axes,fontsize=8); ax.set_yticks(range(3),axes,fontsize=8)
-    ax.set_xlabel('Предсказание');ax.set_ylabel('Исходная метка');fig.colorbar(chart,ax=ax)
+    ax.set_xticks(range(3),axes,fontsize=8)
+    ax.set_yticks(range(3),axes,fontsize=8)
+    ax.set_xlabel('Предсказание')
+    ax.set_ylabel('Исходная метка')
+    fig.colorbar(chart,ax=ax)
     finish(fig,'text_confusion')
     print(json.dumps({'cv':cv,'agreement':agreement,**bounds},ensure_ascii=False))
 

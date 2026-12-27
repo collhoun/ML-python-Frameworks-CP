@@ -1,4 +1,4 @@
-"""Read the published RuReviews file and freeze the evaluation split."""
+"""Чтение RuReviews и сохранение разбиения для повторных запусков"""
 
 import hashlib
 import json
@@ -17,7 +17,7 @@ WORKDIR = Path("data/rureviews_synthetic")
 
 
 def normalize(text):
-    # Keep the same grouping rule as the exploratory notebook.
+    # Группируем тексты по тому же правилу, что и при первичном анализе
     return re.sub(r"[^0-9a-zа-яё]+", " ", text.lower()).strip()
 
 

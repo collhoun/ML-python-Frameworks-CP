@@ -1,4 +1,4 @@
-"""One transformation per arm of the RuReviews experiment."""
+"""Способы получения синтетических отзывов для пилотных опытов"""
 
 from functools import lru_cache
 from pathlib import Path
